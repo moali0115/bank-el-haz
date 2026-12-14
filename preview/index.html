@@ -252,7 +252,7 @@ input.nm-in:focus{border-color:var(--gold);background:rgba(4,16,24,.85)}
 @keyframes deckpulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 
 /* tokens */
-.tokens{position:absolute;left:4px;bottom:4px;display:flex;gap:3px;pointer-events:none;z-index:6}
+.tokens{position:absolute;left:3px;bottom:2px;display:flex;gap:2px;pointer-events:none;z-index:6}
 .tok{width:18px;height:18px;border-radius:7px;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.6),0 0 12px rgba(255,255,255,.25)}
 .tok.act{animation:tokpulse .9s ease-in-out infinite}
 @keyframes tokpulse{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.12)}}
@@ -496,6 +496,15 @@ input.nm-in:focus{border-color:var(--gold);background:rgba(4,16,24,.85)}
   border:2px solid rgba(255,255,255,.35);
   box-shadow:inset 0 0 26px rgba(0,0,0,.45),0 0 18px rgba(0,0,0,.35);
   text-shadow:0 2px 4px rgba(0,0,0,.55)}
+
+/* drawn car tokens */
+.tok.car{background:none;border:0;box-shadow:none;border-radius:0;display:inline-flex;
+  align-items:center;justify-content:center;flex:0 0 auto}
+.tok.car svg{width:100%;height:auto;display:block;filter:drop-shadow(0 2px 5px rgba(0,0,0,.7))}
+.tokens .tok.car{position:relative;z-index:2}
+.side .pcard .nm .tok.car{margin-left:2px}
+#results .rowr .nm .tok.car{margin-left:8px}
+#results .rowr .nm{display:flex;align-items:center;gap:8px}
 
 </style>
 </head>
@@ -1119,12 +1128,33 @@ const UI = (function () {
         state.players.forEach(function (p, pi) {
           if (p.out) return;
           if (p.pos === b.i) {
-            h += '<i class="tok' + (pi === state.turn ? ' act' : '') + '" style="background:' + p.color + '"></i>';
+            h += carSVG(p.color, (p.name || '').trim().charAt(0), carDir(b.i), 38).replace('class="tok car"', 'class="tok car' + (pi === state.turn ? ' act' : '') + '"');
           }
         });
         tk.innerHTML = h;
       }
     });
+  }
+
+  /* ---------- car token ---------- */
+  function carDir(i) {
+    if (i <= 10) return 0;
+    if (i <= 18) return -90;
+    if (i <= 28) return 180;
+    return 90;
+  }
+  function carSVG(color, initial, dir, size) {
+    const w = size || 26;
+    return '<i class="tok car" style="width:' + w + 'px;height:' + w + 'px">' +
+      '<svg viewBox="0 0 32 20" style="transform:rotate(' + (dir || 0) + 'deg)">' +
+      '<path d="M3 13.4 L4.6 9.2 C5.4 7.2 7 6 9 6 L21.4 6 C23.4 6 25 7.1 25.9 9 L28.6 13.4 Z" fill="' + color + '" stroke="#0a1a22" stroke-width="1.3"/>' +
+      '<path d="M10.6 6.2 L13 2.6 C13.5 1.9 14.2 1.5 15 1.5 L19.6 1.5 C20.6 1.5 21.4 2 21.9 2.9 L23.6 6.2 Z" fill="' + color + '" stroke="#0a1a22" stroke-width="1.2"/>' +
+      '<path d="M12.4 5.6 L14.2 3 C14.4 2.7 14.7 2.6 15 2.6 L17.4 2.6 L17.4 5.6 Z" fill="#bfe6f5" opacity=".92"/>' +
+      '<path d="M18.6 2.6 L20.2 2.6 C20.6 2.6 20.9 2.8 21.1 3.2 L22.2 5.6 L18.6 5.6 Z" fill="#bfe6f5" opacity=".92"/>' +
+      '<circle cx="9" cy="14.4" r="3.1" fill="#10222b" stroke="#e8bb5c" stroke-width="1"/>' +
+      '<circle cx="23" cy="14.4" r="3.1" fill="#10222b" stroke="#e8bb5c" stroke-width="1"/>' +
+      '<text x="16" y="13.2" text-anchor="middle" font-family="Zain,sans-serif" font-weight="900" font-size="8" fill="#fff">' + (initial || '') + '</text>' +
+      '</svg></i>';
   }
 
   /* ---------- side column ---------- */
@@ -1147,7 +1177,7 @@ const UI = (function () {
       prevMoney[p.id] = p.money;
       h += '<div class="pcard' + (act ? ' act' : '') + (p.out ? ' out' : '') + '" style="--p:' + p.color + '" id="pc-' + i + '">' +
         '<div class="ava"><img src="' + __CH(p.char) + '" alt=""></div>' +
-        '<div class="who"><div class="nm">' + p.name + (act ? '<span class="badge">دورك</span>' : '') +
+        '<div class="who"><div class="nm">' + carSVG(p.color, (p.name || '').trim().charAt(0), 0, 26) + p.name + (act ? '<span class="badge">دورك</span>' : '') +
         (p.out ? '<span class="badge" style="background:#8fa9c4">فلس</span>' : '') + '</div>' +
         '<div class="sub">' + p.charName + '</div></div>' +
         '<div class="bal">' + coinSVG(24) + '<span class="bnum' + (changed ? ' bump' : '') + '">' + p.money.toLocaleString('en-US') + '</span></div></div>';
@@ -1212,7 +1242,7 @@ const UI = (function () {
     $: $, $$: $$, fit: fit, show: show, toast: toast, flyMoney: flyMoney, burst: burst,
     modal: modal, closeModal: closeModal, modalOpen: modalOpen,
     buildBoard: buildBoard, updateBoard: updateBoard, renderSide: renderSide,
-    dieHTML: dieHTML, coinSVG: coinSVG, rollAnimation: rollAnimation, hideBoardDie: hideBoardDie,
+    dieHTML: dieHTML, coinSVG: coinSVG, rollAnimation: rollAnimation, hideBoardDie: hideBoardDie, carSVG: carSVG,
     current: function () { return current; }
   };
 })();
@@ -1884,7 +1914,8 @@ function finish() {
     const title = i === 0 ? 'المعلم' : (i === rank.length - 1 ? 'الكوز' : '');
     html += '<div class="rowr' + (i === 0 ? ' first' : '') + '" style="--i:' + i + '"><div class="rk">' + (i + 1) + '</div>' +
       '<div class="av"><img src="' + __CH(p.char) + '"></div>' +
-      '<div class="nm">' + p.name + (title ? '<div class="ttl">' + title + '</div>' : '') + '</div>' +
+      '<div class="nm">' + UI.carSVG(p.color, (p.name || '').trim().charAt(0), 0, 28) + p.name +
+        (title ? '<div class="ttl">' + title + '</div>' : '') + '</div>' +
       '<div class="money">' + UI.coinSVG(26) + money(wealth(p)) + '</div></div>';
   });
   html += '</div>';
