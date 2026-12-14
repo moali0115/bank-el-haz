@@ -2813,6 +2813,8 @@ function netLeave() {
 }
 
 function netWireUi() {
+  const menuBtn = UI.$('#btn-hotspot');
+  if (menuBtn) menuBtn.onclick = function () { Sound.play('click'); netOpenHotspot(); };
   const host = UI.$('#hs-host');
   if (host) host.onclick = function () { Sound.play('click'); netHost(); };
   const find = UI.$('#hs-find');
