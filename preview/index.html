@@ -30,7 +30,7 @@ body{font-family:'NotoAr',sans-serif;color:var(--ink)}
 .screen{position:absolute;inset:0;opacity:0;pointer-events:none;
   transition:opacity .3s ease,transform .34s cubic-bezier(.2,.9,.3,1);
   transform:translateY(16px) scale(.994)}
-.screen.on{opacity:1;pointer-events:auto;transform:none;animation:screenIn .42s cubic-bezier(.2,.9,.3,1)}
+.screen.on{opacity:1;pointer-events:auto;transform:none;animation:screenIn .55s cubic-bezier(.2,.9,.3,1)}
 @keyframes screenIn{from{opacity:0;transform:translateY(26px) scale(.988)}to{opacity:1;transform:none}}
 .stagebg{position:absolute;inset:0;background:
   radial-gradient(140% 100% at 50% -12%,#17527a 0%,#0a2438 46%,#040e17 100%)}
@@ -219,7 +219,7 @@ input.nm-in:focus{border-color:var(--gold);background:rgba(4,16,24,.85)}
 .cpetrol{background:linear-gradient(160deg,#e2662a,#8a2d0b);box-shadow:inset 0 0 0 2px #ffd479,0 0 26px rgba(240,120,40,.4)}
 .tile.spec{background:linear-gradient(180deg,rgba(40,60,78,.95),rgba(12,26,36,.98))}
 .tile.spec .nm{color:#ffe6b0}
-.tile.hit{animation:pop .35s ease}
+.tile.hit{animation:pop .45s ease}
 @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.09)}100%{transform:scale(1)}}
 .tile.owned{box-shadow:inset 0 0 0 5px var(--p),0 4px 13px rgba(0,0,0,.6)}
 
@@ -252,7 +252,7 @@ input.nm-in:focus{border-color:var(--gold);background:rgba(4,16,24,.85)}
 @keyframes deckpulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 
 /* tokens */
-.tokens{position:absolute;left:3px;right:3px;bottom:5px;top:auto;display:flex;gap:2px;pointer-events:none;z-index:40;align-items:flex-end;justify-content:flex-end}
+.tokens{position:absolute;left:4px;right:4px;bottom:2px;top:auto;display:flex;gap:3px;pointer-events:none;z-index:40;align-items:flex-end;justify-content:center;direction:ltr}
 .tok{width:18px;height:18px;border-radius:7px;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.6),0 0 12px rgba(255,255,255,.25)}
 .tok.act{animation:tokpulse .9s ease-in-out infinite}
 @keyframes tokpulse{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.12)}}
@@ -296,7 +296,7 @@ input.nm-in:focus{border-color:var(--gold);background:rgba(4,16,24,.85)}
 .die i{border-radius:50%;margin:2px;background:transparent}
 .die i.on{background:#17313d}
 .die.empty{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 2px rgba(255,208,120,.25)}
-.die.roll{animation:dieroll .5s ease}
+.die.roll{animation:dieroll .75s ease}
 @keyframes dieroll{0%{transform:rotate(0)}50%{transform:rotate(180deg) scale(1.15)}100%{transform:rotate(360deg)}}
 .dsum{font-family:'Zain';font-weight:900;font-size:22px;color:var(--gold);direction:ltr}
 .log{border-radius:18px;background:rgba(6,26,36,.72);border:1px solid rgba(255,208,120,.28);
@@ -338,7 +338,7 @@ input.nm-in:focus{border-color:var(--gold);background:rgba(4,16,24,.85)}
 /* fx */
 #fx{position:absolute;inset:0;pointer-events:none;z-index:80;overflow:hidden}
 .fly{position:absolute;font-family:'Zain';font-weight:900;font-size:40px;color:#63e7a8;
-  text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 20px rgba(60,230,160,.5);animation:flyup 1.1s ease-out forwards}
+  text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 20px rgba(60,230,160,.5);animation:flyup 1.5s ease-out forwards}
 .fly.neg{color:#ff8f7d;text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 20px rgba(255,120,90,.5)}
 @keyframes flyup{0%{transform:translateY(0) scale(.8);opacity:0}20%{opacity:1;transform:translateY(-10px) scale(1.1)}
 100%{transform:translateY(-110px) scale(1);opacity:0}}
@@ -362,7 +362,7 @@ input.nm-in:focus{border-color:var(--gold);background:rgba(4,16,24,.85)}
   display:flex;flex-direction:column;gap:16px;max-height:940px}
 #results .rowr{display:flex;align-items:center;gap:18px;border-radius:20px;padding:12px 18px;direction:rtl;
   background:rgba(6,26,36,.6);border:1.5px solid rgba(255,208,120,.3);
-  animation:rowin .52s cubic-bezier(.2,.9,.3,1) backwards;animation-delay:calc(var(--i,0) * 110ms)}
+  animation:rowin .75s cubic-bezier(.2,.9,.3,1) backwards;animation-delay:calc(var(--i,0) * 160ms)}
 @keyframes rowin{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
 #results .rowr.first{border-color:#ffd479;background:rgba(255,208,120,.10);box-shadow:0 0 30px rgba(255,180,70,.2)}
 #results .rowr.first .rk{animation:crownpop .7s cubic-bezier(.2,1.6,.4,1) .3s both}
@@ -415,7 +415,7 @@ input.nm-in:focus{border-color:var(--gold);background:rgba(4,16,24,.85)}
   50%{transform:translate(-50%,-50%) rotate(-14deg) scale(.98)}
   75%{transform:translate(-50%,-56%) rotate(10deg) scale(1.05)}
   100%{transform:translate(-50%,-50%) rotate(0deg) scale(1)}}
-.board-die.land{animation:land .42s cubic-bezier(.2,1.6,.4,1)}
+.board-die.land{animation:land .6s cubic-bezier(.2,1.6,.4,1)}
 @keyframes land{0%{transform:translate(-50%,-70%) scale(1.35) rotate(-12deg)}
   60%{transform:translate(-50%,-46%) scale(.94) rotate(4deg)}
   100%{transform:translate(-50%,-50%) scale(1) rotate(0)}}
@@ -445,16 +445,25 @@ input.nm-in:focus{border-color:var(--gold);background:rgba(4,16,24,.85)}
 .btn:hover:active{transform:translateY(4px)}
 
 /* tokens hop while the car steps */
-.tok{transition:transform .12s}
-.tok.hop{animation:tokhop .24s cubic-bezier(.3,1.6,.4,1)}
+.tok{transition:transform .2s}
+.tok.hop{animation:tokhop .36s cubic-bezier(.3,1.6,.4,1)}
 @keyframes tokhop{0%{transform:translateY(0) scale(.8)}45%{transform:translateY(-14px) scale(1.25)}
   100%{transform:translateY(0) scale(1)}}
-.tile.stepglow{animation:stepglow .26s ease}
+.tile.stepglow{animation:stepglow .42s ease}
 @keyframes stepglow{0%{box-shadow:inset 0 0 0 3px rgba(255,212,121,.9),0 0 26px rgba(255,200,110,.65)}
   100%{box-shadow:inset 0 0 0 1.3px rgba(255,208,120,.52),0 4px 13px rgba(0,0,0,.6)}}
 
+/* the tile the car just landed on stays lit while the board holds */
+.tile.landed{z-index:35;animation:landglow 1.05s ease-out}
+@keyframes landglow{
+  0%{box-shadow:inset 0 0 0 4px rgba(255,214,130,.95),0 0 30px 6px rgba(255,190,90,.6)}
+  60%{box-shadow:inset 0 0 0 4px rgba(255,214,130,.9),0 0 26px 4px rgba(255,190,90,.5)}
+  100%{box-shadow:inset 0 0 0 1.3px rgba(255,208,120,.52),0 4px 13px rgba(0,0,0,.6)}}
+.tile.landed .tok.car3d{animation:carland .55s cubic-bezier(.3,1.5,.4,1)}
+@keyframes carland{0%{transform:translateY(-10px) scale(1.16)}55%{transform:translateY(0) scale(.96)}100%{transform:translateY(0) scale(1)}}
+
 /* landing glow ring */
-.tile.hit{animation:pop .4s ease}
+.tile.hit{animation:pop .55s ease}
 .tile.hit:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   animation:hitring .6s ease-out;box-shadow:inset 0 0 0 4px rgba(255,214,130,.95),0 0 34px rgba(255,190,90,.8)}
 @keyframes hitring{0%{opacity:1;transform:scale(.9)}100%{opacity:0;transform:scale(1.12)}}
@@ -469,12 +478,12 @@ input.nm-in:focus{border-color:var(--gold);background:rgba(4,16,24,.85)}
   inset 0 -6px 0 rgba(0,0,0,.12),0 0 90px rgba(255,190,90,.75)}
 
 /* decks: lift when a card is drawn */
-.deck.lift .dface{animation:decklift .55s cubic-bezier(.2,.9,.3,1)}
+.deck.lift .dface{animation:decklift .85s cubic-bezier(.2,.9,.3,1)}
 @keyframes decklift{0%{transform:translateY(0) rotate(0)}35%{transform:translateY(-26px) rotate(-4deg) scale(1.06)}
   100%{transform:translateY(0) rotate(0) scale(1)}}
 
 /* cards flip in */
-.cardface{animation:flipin .62s cubic-bezier(.2,.9,.3,1)}
+.cardface{animation:flipin .95s cubic-bezier(.2,.9,.3,1)}
 @keyframes flipin{0%{transform:perspective(1000px) rotateY(-88deg) scale(.92);opacity:.15}
   60%{transform:perspective(1000px) rotateY(8deg) scale(1.02);opacity:1}
   100%{transform:perspective(1000px) rotateY(0) scale(1);opacity:1}}
@@ -520,6 +529,22 @@ input.nm-in:focus{border-color:var(--gold);background:rgba(4,16,24,.85)}
   box-shadow:inset 0 0 26px rgba(0,0,0,.45),0 0 18px rgba(0,0,0,.35);
   text-shadow:0 2px 4px rgba(0,0,0,.55)}
 
+/* a tile that holds a car makes room: art steps aside, name + price ride on top */
+.tile .ic{transition:width .3s,height .3s,opacity .3s,margin .3s;overflow:hidden}
+.tile .nm,.tile .pr{transition:font-size .3s,padding .3s}
+.tile.corner .cg{transition:width .3s,height .3s,opacity .3s;overflow:hidden}
+.tile.has-car{justify-content:flex-start;padding-top:4px}
+.tile.has-car .ic{display:none}
+.tile.has-car .nm{font-size:14px;line-height:1.1;max-height:2.2em;padding-top:0}
+.tile.has-car .pr{font-size:12px;padding:0 8px 1px;margin-top:2px}
+.tile.has-car .pr span{font-size:9.5px}
+.tile.tv.has-car .nm,.tile.tvl.has-car .nm{font-size:12.5px}
+.tile.spec.has-car .nm{font-size:12.5px;line-height:1.08;max-height:2.16em}
+.tile.spec.has-car .pr.plain{font-size:10.5px;margin-top:1px;padding:0 6px 1px}
+.tile.corner.has-car .cg{display:none}
+.tile.corner.has-car .cn{font-size:21px}
+.tile.corner.has-car .cs{font-size:11.5px;margin-top:1px}
+
 /* drawn car tokens */
 /* drawn 3D car tokens */
 .tok.car3d{background:none;border:0;box-shadow:none;border-radius:0;display:block;
@@ -529,17 +554,67 @@ input.nm-in:focus{border-color:var(--gold);background:rgba(4,16,24,.85)}
   filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
 .tok.car3d .shadow{position:absolute;left:8%;right:8%;bottom:-4%;height:34%;border-radius:50%;
   background:radial-gradient(ellipse at center,rgba(0,0,0,.62),rgba(0,0,0,0) 72%)}
-.tok.car3d .ini{position:absolute;top:auto;bottom:3px;left:1px;right:auto;min-width:17px;height:17px;padding:0 2px;border-radius:8px;
-  background:#0d1b22;color:#fff;font-family:'Zain',sans-serif;font-weight:900;font-size:11px;line-height:15px;
-  text-align:center;border:1.5px solid var(--c,#e8bb5c);box-shadow:0 1px 3px rgba(0,0,0,.6);z-index:3}
+.tok.car3d .ini{position:absolute;top:auto;bottom:2px;left:0;right:auto;
+  min-width:clamp(15px,calc(var(--w,52px)*.27),23px);height:clamp(15px,calc(var(--w,52px)*.27),23px);
+  padding:0 2px;border-radius:50%;
+  background:#0d1b22;color:#fff;font-family:'Zain',sans-serif;font-weight:900;
+  font-size:clamp(10px,calc(var(--w,52px)*.17),14px);line-height:clamp(12px,calc(var(--w,52px)*.24),20px);
+  text-align:center;border:1.5px solid var(--c,#e8bb5c);box-shadow:0 1px 3px rgba(0,0,0,.6),0 0 8px rgba(0,0,0,.5);z-index:3}
 .side .pcard .nm .tok.car3d{margin-left:2px}
 #results .rowr .nm .tok.car3d{margin-left:8px}
 .tok.car3d.act .art{animation:caridle 1.5s ease-in-out infinite}
-@keyframes caridle{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-2px) rotate(var(--r,0deg))}}
+@keyframes caridle{0%,100%{transform:var(--tf,none) translateY(0)}50%{transform:var(--tf,none) translateY(-2px)}}
 .tokens .tok.car{position:relative;z-index:2}
 .side .pcard .nm .tok.car{margin-left:2px}
 #results .rowr .nm .tok.car{margin-left:8px}
 #results .rowr .nm{display:flex;align-items:center;gap:8px}
+
+/* ---------- in-game chat ---------- */
+.chatbtn{position:relative}
+.ch-badge{display:none;position:absolute;top:-7px;left:-7px;min-width:19px;height:19px;border-radius:10px;
+  background:#e2564b;color:#fff;font-size:12px;font-weight:900;align-items:center;justify-content:center;padding:0 5px;
+  box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.chatpanel{position:absolute;left:34px;bottom:30px;width:430px;max-height:640px;display:none;flex-direction:column;
+  border-radius:20px;background:linear-gradient(180deg,rgba(14,46,62,.97),rgba(6,20,30,.98));
+  box-shadow:0 0 0 2px rgba(255,208,120,.6),0 20px 44px rgba(0,0,0,.65);z-index:60;overflow:hidden}
+.chatpanel.on{display:flex;animation:chatin .22s ease}
+@keyframes chatin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ch-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;
+  font-family:'Zain';font-weight:900;font-size:22px;color:var(--gold);border-bottom:1px solid rgba(255,208,120,.25)}
+.ch-x{background:none;border:0;color:var(--gold);font-size:28px;line-height:1;cursor:pointer;padding:0 4px}
+.ch-list{flex:1;min-height:170px;max-height:330px;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ch-empty{color:var(--dim);font-size:15px;text-align:center;padding:22px 0}
+.ch-msg{background:rgba(255,255,255,.06);border-radius:12px;padding:8px 12px;font-size:16px;color:#fdf6e3;
+  border-right:3px solid var(--p,#e8bb5c)}
+.ch-msg b{display:block;font-family:'Zain';font-weight:900;font-size:14px;color:var(--p,#e8bb5c);margin-bottom:2px}
+.ch-emoji{display:flex;gap:6px;padding:9px 12px;border-top:1px solid rgba(255,208,120,.18);flex-wrap:wrap}
+.ch-e{font-size:24px;line-height:1;background:rgba(255,255,255,.07);border:0;border-radius:11px;padding:6px 9px;cursor:pointer}
+.ch-e:active{transform:scale(.9)}
+.ch-in{display:flex;gap:8px;padding:11px 12px;border-top:1px solid rgba(255,208,120,.18)}
+.ch-in input{flex:1;min-width:0;background:rgba(0,0,0,.38);border:1px solid rgba(255,208,120,.38);border-radius:11px;
+  padding:11px 13px;color:#fff;font-family:'NotoAr';font-size:16px}
+.ch-in input::placeholder{color:rgba(255,255,255,.4)}
+.ch-send{background:linear-gradient(180deg,#ffd479,#e09b1a);border:0;border-radius:11px;padding:0 18px;
+  font-family:'Zain';font-weight:900;font-size:17px;color:#3a1a08;cursor:pointer}
+
+/* ---------- how to play ---------- */
+.steps{display:flex;flex-direction:column;gap:8px}
+.step{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.05);border-radius:12px;padding:9px 12px}
+.step b{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Zain';font-weight:900;font-size:15px;color:#3a1a08;background:linear-gradient(180deg,#ffe6a8,#ffc94d)}
+.step div{font-family:'NotoAr';font-size:15.5px;line-height:1.5;color:#fdf6e3}
+
+/* speech bubble in the player row */
+.side .pcard .who{position:relative}
+.side .pcard .bub{position:absolute;left:2px;bottom:-2px;min-width:58px;max-width:62%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  padding:3px 10px 4px;border-radius:12px 12px 4px 12px;background:rgba(8,26,36,.94);
+  box-shadow:inset 0 0 0 1.5px var(--p,#e8bb5c),0 4px 12px rgba(0,0,0,.45);
+  font-family:'NotoAr';font-weight:700;font-size:15px;color:#fdf6e3;direction:rtl;text-align:right;
+  opacity:0;transform:translate(-8px,4px) scale(.92);pointer-events:none;
+  transition:opacity .22s ease,transform .22s ease}
+.side .pcard .bub.on{opacity:1;transform:translate(0,0) scale(1)}
+.side .pcard .bub:after{content:'';position:absolute;right:-6px;bottom:6px;width:0;height:0;
+  border:6px solid transparent;border-left-color:var(--p,#e8bb5c)}
 
 </style>
 </head>
@@ -571,7 +646,7 @@ input.nm-in:focus{border-color:var(--gold);background:rgba(4,16,24,.85)}
         <button class="btn green" data-mode="hot">العب مع صحابك</button>
         <button class="btn blue" data-soon="1">العب أونلاين</button>
         <button class="btn blue" data-soon="1">العب هوت سبوت</button>
-        <button class="btn" data-rules="1">قواعد اللعبة</button>
+        <button class="btn" data-rules="1">شرح اللعبة</button>
       </div>
       <div class="snd">
         <button class="btn small" id="btn-music">الموسيقى: شغالة</button>
@@ -619,6 +694,12 @@ input.nm-in:focus{border-color:var(--gold);background:rgba(4,16,24,.85)}
     <div class="confetti" data-conf></div>
     <div class="board"><div class="grid" id="grid"></div></div>
     <div class="side" id="side"></div>
+    <div class="chatpanel" id="chatpanel">
+      <div class="ch-head"><span>شات اللاعيبة</span><button class="ch-x" id="ch-close" type="button">×</button></div>
+      <div class="ch-list" id="ch-list"></div>
+      <div class="ch-emoji" id="ch-emoji"></div>
+      <div class="ch-in"><input id="ch-text" type="text" maxlength="90" placeholder="اكتب رسالة…"><button class="ch-send" id="ch-send" type="button">إرسال</button></div>
+    </div>
   </section>
 
   <!-- ===== pass device ===== -->
@@ -1019,7 +1100,7 @@ const UI = (function () {
     const d = document.createElement('div');
     d.className = 'toast'; d.textContent = msg;
     fx.appendChild(d);
-    setTimeout(function () { d.remove(); }, 1900);
+    setTimeout(function () { d.remove(); }, 2400);
   }
 
   function flyMoney(txt, positive, el) {
@@ -1037,7 +1118,7 @@ const UI = (function () {
     }
     d.style.left = x + 'px'; d.style.top = y + 'px';
     fx.appendChild(d);
-    setTimeout(function () { d.remove(); }, 1200);
+    setTimeout(function () { d.remove(); }, 1600);
   }
 
   function burst(n) {
@@ -1053,7 +1134,7 @@ const UI = (function () {
       d.style.animationDuration = (1.9 + Math.random() * 1.2) + 's';
       if (i % 3 === 0) d.style.borderRadius = '50%';
       fx.appendChild(d);
-      setTimeout(function () { d.remove(); }, 3400);
+      setTimeout(function () { d.remove(); }, 4200);
     }
   }
 
@@ -1160,13 +1241,16 @@ const UI = (function () {
       const tk = el.querySelector('.tokens');
       if (tk) {
         let h = '';
-        state.players.forEach(function (p, pi) {
-          if (p.out) return;
-          if (p.pos === b.i) {
-            h += carSVG(p.color, (p.name || '').trim().charAt(0), carDir(b.i), 52).replace('class="tok car3d"', 'class="tok car3d' + (pi === state.turn ? ' act' : '') + '"');
-          }
+        const here = state.players.filter(function (q) { return !q.out && q.pos === b.i; });
+        const corner = ['go', 'jail', 'club', 'petrol'].indexOf(b.type) >= 0;
+        const big = corner ? 86 : (b.type === 'chance' || b.type === 'trial' || b.type === 'bus') ? 66 : 76;
+        const size = here.length <= 1 ? big : here.length === 2 ? (corner ? 62 : 55) : (corner ? 46 : 42);
+        here.forEach(function (q) {
+          const pi = state.players.indexOf(q);
+          h += carSVG(q.color, (q.name || '').trim().charAt(0), carDir(b.i) === 180 ? 180 : 0, size).replace('class="tok car3d"', 'class="tok car3d' + (pi === state.turn ? ' act' : '') + '"');
         });
         tk.innerHTML = h;
+        el.classList.toggle('has-car', h !== '');
       }
     });
   }
@@ -1213,9 +1297,11 @@ const UI = (function () {
   }
   function carSVG(color, initial, dir, size) {
     const w = size || 26;
-    return '<i class="tok car3d" style="width:' + w + 'px;height:' + Math.round(w * 0.72) + 'px;--c:' + color + '">' +
+    /* the car always stands upright on a tile; only the facing flips left/right */
+    const tf = dir === 180 ? 'scaleX(-1)' : (dir ? 'rotate(' + dir + 'deg)' : '');
+    return '<i class="tok car3d" style="width:' + w + 'px;height:' + Math.round(w * 0.68) + 'px;--c:' + color + ';--w:' + w + 'px">' +
       '<span class="shadow"></span>' +
-      '<span class="art" style="transform:rotate(' + (dir || 0) + 'deg);--r:' + (dir || 0) + 'deg">' + carArt(color) + '</span>' +
+      '<span class="art" style="--tf:' + (tf || 'none') + (tf ? ';transform:' + tf : '') + '">' + carArt(color) + '</span>' +
       '<b class="ini">' + (initial || '') + '</b></i>';
   }
 
@@ -1241,7 +1327,8 @@ const UI = (function () {
         '<div class="ava"><img src="' + __CH(p.char) + '" alt=""></div>' +
         '<div class="who"><div class="nm">' + carSVG(p.color, (p.name || '').trim().charAt(0), 0, 26) + p.name + (act ? '<span class="badge">دورك</span>' : '') +
         (p.out ? '<span class="badge" style="background:#8fa9c4">فلس</span>' : '') + '</div>' +
-        '<div class="sub">' + p.charName + '</div></div>' +
+        '<div class="sub">' + p.charName + '</div>' +
+        '<div class="bub" id="bub-' + i + '"></div></div>' +
         '<div class="bal">' + coinSVG(24) + '<span class="bnum' + (changed ? ' bump' : '') + '">' + p.money.toLocaleString('en-US') + '</span></div></div>';
     });
     const human = state.players[state.turn] && !state.players[state.turn].ai;
@@ -1249,6 +1336,8 @@ const UI = (function () {
       'رمي النرد</button>';
     h += '<div class="btns2"><button class="btn' + (human ? '' : ' ') + '" id="btn-shop"' + (state.busy || !human ? ' disabled' : '') + '>متجر</button>' +
       '<button class="btn" id="btn-store"' + (state.busy || !human ? ' disabled' : '') + '>المستودع</button></div>';
+    h += '<div class="btns2"><button class="btn" id="btn-help">شرح اللعبة</button>' +
+      '<button class="btn chatbtn" id="btn-chat">الشات<span class="ch-badge" id="ch-badge"></span></button></div>';
     const d = state.lastDie || 0;
     h += '<div class="dicebox"><div class="dlab">آخر رمية</div><div class="dicerow">' +
       (d ? dieHTML(d, 64) : '<div class="die empty" style="width:64px;height:64px"></div>') +
@@ -1257,6 +1346,7 @@ const UI = (function () {
     state.log.slice(-6).reverse().forEach(function (l) { h += '<li>' + l + '</li>'; });
     h += '</ul></div>';
     side.innerHTML = h;
+    if (window.__applyBubbles) window.__applyBubbles();
   }
 
   const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
@@ -1291,16 +1381,16 @@ const UI = (function () {
     void cube.offsetWidth;
     Sound.play('dice');
     const r = DIE_ROT[face] || [0, 0];
-    cube.style.transition = 'transform 1.15s cubic-bezier(.24,.86,.3,1)';
+    cube.style.transition = 'transform 1.8s cubic-bezier(.24,.86,.3,1)';
     cube.style.transform = 'rotateX(' + (r[0] + 720) + 'deg) rotateY(' + (r[1] + 1080) + 'deg)';
     setTimeout(function () {
       d.classList.add('land');
       const num = document.createElement('div');
       num.className = 'dnums'; num.textContent = face;
       d.appendChild(num);
-      setTimeout(function () { const n = d.querySelector('.dnums'); if (n) n.remove(); }, 1100);
-    }, 1150);
-    setTimeout(function () { if (done) done(); }, 1500);
+      setTimeout(function () { const n = d.querySelector('.dnums'); if (n) n.remove(); }, 1500);
+    }, 1800);
+    setTimeout(function () { if (done) done(); }, 2300);
   }
 
   function hideBoardDie() {
@@ -1308,11 +1398,32 @@ const UI = (function () {
     if (d) d.className = 'board-die';
   }
 
+  /* the die lives on the board between rolls, resting on the face it showed */
+  function restBoardDie(face) {
+    const d = $('#board-die');
+    if (!d) return;
+    d.className = 'board-die show land';
+    d.innerHTML = '<div class="cubewrap">' + cubeHTML(120) + '</div><div class="dshadow"></div>';
+    const cube = d.querySelector('.cube');
+    const r = DIE_ROT[face] || [0, 0];
+    cube.style.transform = 'rotateX(' + (r[0] + 16) + 'deg) rotateY(' + (r[1] - 14) + 'deg)';
+  }
+  /* after the car lands, the cube settles into a tilted resting pose */
+  function settleBoardDie(face) {
+    const d = $('#board-die');
+    if (!d) return;
+    const cube = d.querySelector('.cube');
+    if (!cube) return;
+    const r = DIE_ROT[face] || [0, 0];
+    cube.style.transition = 'transform .7s cubic-bezier(.2,.9,.3,1)';
+    cube.style.transform = 'rotateX(' + (r[0] + 16) + 'deg) rotateY(' + (r[1] - 14) + 'deg)';
+  }
+
   return {
     $: $, $$: $$, fit: fit, show: show, toast: toast, flyMoney: flyMoney, burst: burst,
     modal: modal, closeModal: closeModal, modalOpen: modalOpen,
     buildBoard: buildBoard, updateBoard: updateBoard, renderSide: renderSide,
-    dieHTML: dieHTML, coinSVG: coinSVG, rollAnimation: rollAnimation, hideBoardDie: hideBoardDie, carSVG: carSVG,
+    dieHTML: dieHTML, coinSVG: coinSVG, rollAnimation: rollAnimation, hideBoardDie: hideBoardDie, restBoardDie: restBoardDie, settleBoardDie: settleBoardDie, carSVG: carSVG,
     current: function () { return current; }
   };
 })();
@@ -1513,12 +1624,13 @@ function startGame() {
     });
   }
   UI.buildBoard(G.board);
+  UI.restBoardDie(1);
   UI.show('game');
   UI.updateBoard(G);
   UI.renderSide(G);
   logLine('ابتدت اللعبة — كل لاعب معاه 1,200 جنيه');
   UI.renderSide(G);
-  setTimeout(beginTurn, 400);
+  setTimeout(beginTurn, 700);
 }
 
 /* ---------- turn flow ---------- */
@@ -1539,11 +1651,11 @@ function beginTurn() {
       p.jail = 0;
       logLine(p.name + ' قعد الدور في السجن');
       UI.toast(p.name + ' في السجن — الدور اللي جاي يلعب');
-      setTimeout(advance, 900);
+      setTimeout(advance, 1400);
       return;
     }
   }
-  if (p.ai) setTimeout(aiTurn, 900);
+  if (p.ai) setTimeout(aiTurn, 1400);
 }
 
 function advance() {
@@ -1586,7 +1698,6 @@ function doRoll() {
   UI.rollAnimation(face, function () {
     if (doubled) { UI.toast('الأتوبيس السريع: الحركة ×2 = ' + steps); logLine(p.name + ' رمى ' + face + ' والأتوبيس ضاعفه لـ ' + steps); }
     else logLine(p.name + ' رمى ' + face);
-    UI.hideBoardDie();
     moveSteps(p, steps, function () { resolve(p); });
   });
 }
@@ -1594,7 +1705,18 @@ function doRoll() {
 function moveSteps(p, steps, done) {
   let left = steps;
   function step() {
-    if (left <= 0) { done(); return; }
+    if (left <= 0) {
+      /* hold on the board so the player can see where the car stopped */
+      const land = UI.$('.tile[data-i="' + p.pos + '"]');
+      if (land) land.classList.add('landed');
+      Sound.play('step');
+      UI.settleBoardDie(G.lastDie);
+      setTimeout(function () {
+        if (land) land.classList.remove('landed');
+        done();
+      }, 1050);
+      return;
+    }
     p.pos = (p.pos + 1) % 36;
     if (p.pos === 0) {
       p.money += 250;
@@ -1608,12 +1730,12 @@ function moveSteps(p, steps, done) {
     const tile = UI.$('.tile[data-i="' + p.pos + '"]');
     if (tile) {
       const tk = tile.querySelector('.tok.act');
-      if (tk) { tk.classList.add('hop'); setTimeout(function () { tk.classList.remove('hop'); }, 240); }
+      if (tk) { tk.classList.add('hop'); setTimeout(function () { tk.classList.remove('hop'); }, 360); }
       tile.classList.add('stepglow');
-      setTimeout(function () { tile.classList.remove('stepglow'); }, 260);
+      setTimeout(function () { tile.classList.remove('stepglow'); }, 420);
     }
     Sound.play('step');
-    setTimeout(step, 175);
+    setTimeout(step, 280);
   }
   step();
 }
@@ -1622,7 +1744,7 @@ function moveSteps(p, steps, done) {
 function resolve(p) {
   const b = G.board[p.pos];
   const el = UI.$('.tile[data-i="' + p.pos + '"]');
-  if (el) { el.classList.add('hit'); setTimeout(function () { el.classList.remove('hit'); }, 380); }
+  if (el) { el.classList.add('hit'); setTimeout(function () { el.classList.remove('hit'); }, 520); }
   if (b.type === 'go') { logLine(p.name + ' واقف على البداية'); return endTurn(); }
   if (b.type === 'jail') {
     p.jail = 1;
@@ -1738,14 +1860,14 @@ function auction(b, starter) {
           bid = nextVal;
           modalHost('الكمبيوتر ' + p.name + ' زايد.');
           Sound.play('click');
-          setTimeout(nextBidder, 500);
+          setTimeout(nextBidder, 800);
         } else {
           active.splice(active.indexOf(p), 1);
           if (active.length === 0) return finishAuction(null);
           modalHost(p.name + ' عدل عن المزايدة.');
-          setTimeout(nextBidder, 350);
+          setTimeout(nextBidder, 560);
         }
-      }, 650);
+      }, 900);
       return;
     }
     modalHost('دورك يا ' + p.name + ' — المزايدة الجاية ' + nextVal + ' جنيه');
@@ -1756,14 +1878,14 @@ function auction(b, starter) {
     if (can) UI.$('#a-up').onclick = function () {
       bid = nextVal; Sound.play('click');
       modalHost(p.name + ' زايد ' + bid + ' جنيه.');
-      setTimeout(nextBidder, 450);
+      setTimeout(nextBidder, 720);
     };
     UI.$('#a-pass').onclick = function () {
       active.splice(active.indexOf(p), 1);
       Sound.play('click');
       if (active.length === 0) return finishAuction(null);
       modalHost(p.name + ' عدل عن المزايدة.');
-      setTimeout(nextBidder, 400);
+      setTimeout(nextBidder, 640);
     };
   }
   function finishAuction(winner) {
@@ -1782,7 +1904,7 @@ function auction(b, starter) {
   }
   modalHost('المزاد بدأ — أقل مزايدة ' + bid + ' جنيه');
   Sound.play('click');
-  setTimeout(nextBidder, 500);
+  setTimeout(nextBidder, 800);
 }
 
 /* ---------- cards ---------- */
@@ -1797,9 +1919,9 @@ function drawCard(kind, p) {
   const deckEl = UI.$(kind === 'chance' ? '#deck-ch' : '#deck-tr');
   if (deckEl) {
     deckEl.classList.add('lift');
-    setTimeout(function () { deckEl.classList.remove('lift'); }, 600);
+    setTimeout(function () { deckEl.classList.remove('lift'); }, 950);
   }
-  setTimeout(function () { showCard(kind, card, p); }, 240);
+  setTimeout(function () { showCard(kind, card, p); }, 420);
 }
 
 function showCard(kind, card, p) {
@@ -1831,7 +1953,7 @@ function applyCard(card, p) {
       p.pos = (p.pos - card.v + 36) % 36;
       UI.updateBoard(G); UI.renderSide(G);
       logLine(p.name + ' رجع ' + card.v + ' خانات');
-      return setTimeout(function () { resolve(p); }, 500);
+      return setTimeout(function () { resolve(p); }, 800);
     }
     case 'goto':
       p.pos = 0; p.money += 250;
@@ -1887,7 +2009,7 @@ function endTurn() {
   const alive = alivePlayers();
   if (alive.length <= 1) return finish();
   G.phase = 'end';
-  setTimeout(advance, 650);
+  setTimeout(advance, 1000);
 }
 
 /* ---------- shop / store ---------- */
@@ -1956,10 +2078,139 @@ function openStore() {
   });
 }
 
+
+/* ---------- in-game chat ---------- */
+const CHAT_EMOJI = ['😂', '😡', '👍', '🎲', '💰', '😭', '🔥', '👏'];
+let chatOpen = false, chatUnread = 0;
+
+function escHTML(x) {
+  return String(x).replace(/[&<>"']/g, function (c) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+  });
+}
+
+function chatInit() {
+  const em = UI.$('#ch-emoji');
+  if (em && !em.childNodes.length) {
+    em.innerHTML = CHAT_EMOJI.map(function (e) {
+      return '<button type="button" class="ch-e" data-e="' + e + '">' + e + '</button>';
+    }).join('');
+  }
+  const inp = UI.$('#ch-text');
+  if (inp && !inp.__wired) {
+    inp.__wired = true;
+    inp.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') { ev.preventDefault(); chatSendInput(); }
+    });
+  }
+  renderChat();
+}
+
+function chatPush(pIdx, text) {
+  if (!G.chat) G.chat = [];
+  const msg = { p: pIdx, text: String(text).slice(0, 120), t: Date.now() };
+  G.chat.push(msg);
+  if (G.chat.length > 60) G.chat.shift();
+  showBubble(pIdx, msg.text);
+  renderChat();
+  /* the multiplayer layer plugs in here once it exists */
+  if (window.NetLink && typeof window.NetLink.chat === 'function') {
+    try { window.NetLink.chat(msg); } catch (e) { /* ignore */ }
+  }
+}
+
+/* ---------- speech bubbles next to the player's avatar ---------- */
+function applyBubbles() {
+  const now = Date.now();
+  if (!G.bubbles) G.bubbles = {};
+  Object.keys(G.bubbles).forEach(function (k) {
+    const b = G.bubbles[k];
+    const el = UI.$('#bub-' + k);
+    if (!el) return;
+    if (b.until <= now) { el.classList.remove('on'); delete G.bubbles[k]; return; }
+    if (el.textContent !== b.text) el.textContent = b.text;
+    el.classList.add('on');
+  });
+}
+window.__applyBubbles = applyBubbles;
+
+function showBubble(idx, text) {
+  if (idx == null) return;
+  if (!G.bubbles) G.bubbles = {};
+  G.bubbles[idx] = { text: String(text).slice(0, 90), until: Date.now() + 4200 };
+  applyBubbles();
+  setTimeout(applyBubbles, 4300);
+}
+
+function renderChat() {
+  const list = UI.$('#ch-list');
+  if (list) {
+    if (!G.chat || !G.chat.length) {
+      list.innerHTML = '<div class="ch-empty">لسه مفيش رسايل — قول حاجة لصحابك</div>';
+    } else {
+      list.innerHTML = G.chat.map(function (m) {
+        const p = (m.p != null && G.players && G.players[m.p]) ? G.players[m.p] : null;
+        return '<div class="ch-msg" style="--p:' + (p ? p.color : '#e8bb5c') + '">' +
+          '<b>' + (p ? p.name : 'النظام') + '</b><span>' + escHTML(m.text) + '</span></div>';
+      }).join('');
+      list.scrollTop = list.scrollHeight;
+    }
+  }
+  const badge = UI.$('#ch-badge');
+  if (badge) {
+    badge.textContent = chatUnread ? String(chatUnread) : '';
+    badge.style.display = chatUnread ? 'inline-flex' : 'none';
+  }
+}
+
+function chatToggle(force) {
+  const panel = UI.$('#chatpanel');
+  if (!panel) return;
+  chatOpen = (typeof force === 'boolean') ? force : !panel.classList.contains('on');
+  panel.classList.toggle('on', chatOpen);
+  if (chatOpen) {
+    chatUnread = 0;
+    const t = UI.$('#ch-text');
+    if (t) setTimeout(function () { t.focus(); }, 140);
+  }
+  renderChat();
+}
+
+function chatSendInput() {
+  const inp = UI.$('#ch-text');
+  if (!inp) return;
+  const v = inp.value.trim();
+  if (!v) return;
+  inp.value = '';
+  chatPush(G.turn, v);
+  Sound.play('click');
+}
+
+/* the multiplayer layer calls this when a message arrives from another phone */
+window.__onRemoteChat = function (m) {
+  if (!G.chat) G.chat = [];
+  G.chat.push({ p: m.p, text: String(m.text || '').slice(0, 120), t: m.t || Date.now() });
+  if (G.chat.length > 60) G.chat.shift();
+  showBubble(m.p, m.text);
+  if (!chatOpen) {
+    chatUnread++;
+    const p = (m.p != null && G.players) ? G.players[m.p] : null;
+    UI.toast((p ? p.name : 'لاعب') + ': ' + m.text);
+  }
+  renderChat();
+};
+
 /* ---------- rules ---------- */
 function openRules() {
-  UI.modal('<h2>قواعد اللعبة</h2>' +
-    '<div class="list" style="max-height:600px">' +
+  UI.modal('<h2>شرح اللعبة</h2>' +
+    '<div class="list" style="max-height:660px"><div class="steps">' +
+    '<div class="step"><b>1</b><div>دوس «رمي النرد» — النرد بيتقلب على اللوحة وبيوقف على رقم من 1 لـ6.</div></div>' +
+    '<div class="step"><b>2</b><div>عربيتك بتمشي الخانات بالرقم اللي طلع، وبتقف على مدينة أو خانة.</div></div>' +
+    '<div class="step"><b>3</b><div>الخانة لو مش مملوكة تقدر تشتريها، ولو مملوكة بتدفع إيجار لصاحبها.</div></div>' +
+    '<div class="step"><b>4</b><div>الكروت: «حظك» بتحصل على فلوس أو بطاقة أمان، و«محاكمة» بتدفع غرامة أو تروح السجن.</div></div>' +
+    '<div class="step"><b>5</b><div>لما تجمع كل مدن لون واحد، تقدر تبني وتزود الإيجار.</div></div>' +
+    '<div class="step"><b>6</b><div>آخر واحد معاه فلوس يكسب ويبقى «المعلم»، واللي يفلس يطلع.</div></div>' +
+    '</div>' +
     '<div class="item"><div class="nm">البداية<div class="sub">كل لاعب يبدأ بـ 1,200 جنيه. المرور على البداية يديك +250.</div></div></div>' +
     '<div class="item"><div class="nm">النرد<div class="sub">نرد واحد من 1 لـ 6، والعربية بتمشي خانة خانة.</div></div></div>' +
     '<div class="item"><div class="nm">الشرا والإيجار<div class="sub">الخانة الفاضية تقدر تشتريها، ولو مملوكة تدفع إيجار لصاحبها.</div></div></div>' +
@@ -1992,7 +2243,7 @@ function finish() {
   UI.$('#results-list').innerHTML = html;
   UI.show('results');
   Sound.play('win');
-  setTimeout(function () { UI.burst(60); }, 220);
+  setTimeout(function () { UI.burst(60); }, 400);
 }
 
 /* ---------- AI ---------- */
@@ -2028,7 +2279,7 @@ function aiTurn() {
     logLine(p.name + ' بنى ' + LEVEL_NAMES()[b.level] + ' في ' + b.name);
     Sound.play('buy');
     UI.updateBoard(G); UI.renderSide(G);
-    setTimeout(function () { if (!G.over) doRoll(); }, 500);
+    setTimeout(function () { if (!G.over) doRoll(); }, 800);
     return;
   }
   doRoll();
@@ -2055,6 +2306,7 @@ function boot() {
     };
   });
   UI.$$('[data-rules]').forEach(function (b) { b.onclick = function () { Sound.play('click'); openRules(); }; });
+  chatInit();
   UI.$$('[data-restart]').forEach(function (b) { b.onclick = function () { Sound.play('click'); openSetup(G.mode || 'cpu'); }; });
 
   const bm = UI.$('#btn-music'), bs = UI.$('#btn-sfx');
@@ -2082,6 +2334,16 @@ function boot() {
     if (shop) { Sound.play('click'); openShop(); return; }
     const store = e.target.closest && e.target.closest('#btn-store');
     if (store) { Sound.play('click'); openStore(); return; }
+    const help = e.target.closest && e.target.closest('#btn-help');
+    if (help) { Sound.play('click'); openRules(); return; }
+    const chatBtn = e.target.closest && e.target.closest('#btn-chat');
+    if (chatBtn) { Sound.play('click'); chatToggle(); return; }
+    const chatX = e.target.closest && e.target.closest('#ch-close');
+    if (chatX) { chatToggle(false); return; }
+    const chatSend = e.target.closest && e.target.closest('#ch-send');
+    if (chatSend) { chatSendInput(); return; }
+    const chatE = e.target.closest && e.target.closest('.ch-e');
+    if (chatE) { chatPush(G.turn, chatE.dataset.e); Sound.play('click'); return; }
     const tile = e.target.closest && e.target.closest('.tile');
     if (tile && UI.current() === 'game') { showTileInfo(+tile.dataset.i); }
   });
