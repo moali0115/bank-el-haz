@@ -252,7 +252,7 @@ input.nm-in:focus{border-color:var(--gold);background:rgba(4,16,24,.85)}
 @keyframes deckpulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 
 /* tokens */
-.tokens{position:absolute;left:3px;bottom:1px;display:flex;gap:2px;pointer-events:none;z-index:6;align-items:flex-end}
+.tokens{position:absolute;left:3px;right:3px;bottom:5px;top:auto;display:flex;gap:2px;pointer-events:none;z-index:40;align-items:flex-end;justify-content:flex-end}
 .tok{width:18px;height:18px;border-radius:7px;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.6),0 0 12px rgba(255,255,255,.25)}
 .tok.act{animation:tokpulse .9s ease-in-out infinite}
 @keyframes tokpulse{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.12)}}
@@ -529,7 +529,7 @@ input.nm-in:focus{border-color:var(--gold);background:rgba(4,16,24,.85)}
   filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
 .tok.car3d .shadow{position:absolute;left:8%;right:8%;bottom:-4%;height:34%;border-radius:50%;
   background:radial-gradient(ellipse at center,rgba(0,0,0,.62),rgba(0,0,0,0) 72%)}
-.tok.car3d .ini{position:absolute;top:-8px;right:-8px;min-width:17px;height:17px;padding:0 2px;border-radius:8px;
+.tok.car3d .ini{position:absolute;top:auto;bottom:3px;left:1px;right:auto;min-width:17px;height:17px;padding:0 2px;border-radius:8px;
   background:#0d1b22;color:#fff;font-family:'Zain',sans-serif;font-weight:900;font-size:11px;line-height:15px;
   text-align:center;border:1.5px solid var(--c,#e8bb5c);box-shadow:0 1px 3px rgba(0,0,0,.6);z-index:3}
 .side .pcard .nm .tok.car3d{margin-left:2px}
@@ -1163,7 +1163,7 @@ const UI = (function () {
         state.players.forEach(function (p, pi) {
           if (p.out) return;
           if (p.pos === b.i) {
-            h += carSVG(p.color, (p.name || '').trim().charAt(0), carDir(b.i), 56).replace('class="tok car3d"', 'class="tok car3d' + (pi === state.turn ? ' act' : '') + '"');
+            h += carSVG(p.color, (p.name || '').trim().charAt(0), carDir(b.i), 52).replace('class="tok car3d"', 'class="tok car3d' + (pi === state.turn ? ' act' : '') + '"');
           }
         });
         tk.innerHTML = h;
