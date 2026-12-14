@@ -1,0 +1,8 @@
+{
+  "appId": "com.moali0115.bankelhaz",
+  "appName": "Bank El Haz",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

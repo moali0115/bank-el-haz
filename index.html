@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d2b24">
+<meta name="description" content="لعبة بنك الحظ بعواصم عربية — ٢ لـ٤ لاعبين على نفس الموبايل">
+<title>بنك الحظ</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="بنك الحظ">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <button class="iconbtn" id="menuBtn" aria-label="القائمة">☰</button>
+    <div class="brand">بنك الحظ<small>عواصم عربية · لعب على نفس الموبايل</small></div>
+    <div class="hbadge" id="roundBadge">جولة ١ / ٢٠</div>
+  </header>
+  <div class="boardWrap"><div class="board" id="board"></div></div>
+  <div class="panel">
+    <div class="players" id="players"></div>
+    <div class="holdings" id="holdings"></div>
+    <div class="log" id="log"></div>
+  </div>
+</div>
+<div class="backdrop" id="backdrop"><div class="sheet" id="sheet"></div></div>
+<div class="overlay" id="overlay"></div>
+<script src="game.js"></script>
+<script src="ui.js"></script>
+<script>
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  var secure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if (!secure) return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () { /* أوفلاين مش متاح، اللعبة شغالة عادي */ });
+  });
+})();
+</script>
+</body>
+</html>
