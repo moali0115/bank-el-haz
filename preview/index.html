@@ -1146,7 +1146,7 @@ const UI = (function () {
       const changed = prevMoney[p.id] !== undefined && prevMoney[p.id] !== p.money;
       prevMoney[p.id] = p.money;
       h += '<div class="pcard' + (act ? ' act' : '') + (p.out ? ' out' : '') + '" style="--p:' + p.color + '" id="pc-' + i + '">' +
-        '<div class="ava"><img src="__CH(p.char)" alt=""></div>' +
+        '<div class="ava"><img src="' + __CH(p.char) + '" alt=""></div>' +
         '<div class="who"><div class="nm">' + p.name + (act ? '<span class="badge">دورك</span>' : '') +
         (p.out ? '<span class="badge" style="background:#8fa9c4">فلس</span>' : '') + '</div>' +
         '<div class="sub">' + p.charName + '</div></div>' +
@@ -1348,7 +1348,7 @@ function renderChars() {
     const mine = SETUP.picks[who] && SETUP.picks[who].char === c.id;
     const locked = owner >= 0 && owner !== who;
     h += '<div class="charcard' + (mine ? ' pick' : '') + (locked ? ' locked' : '') + '" data-char="' + c.id + '">' +
-      '<div class="ph" style="background-image:url(__CH(c.id))"></div>' +
+      '<div class="ph" style="background-image:url(' + __CH(c.id) + ')"></div>' +
       '<div class="nm">' + c.name + '</div><div class="ds">' + c.desc + '</div>' +
       (locked ? '<div class="lock">محجوزة<span style="font-size:16px">' + SETUP.names[owner] + '</span></div>' : '') +
       '</div>';
@@ -1459,7 +1459,7 @@ function advance() {
   G.phase = 'roll';
   const p = cur();
   if (SETUP.mode === 'hot' && !p.ai) {
-    UI.$('#pass-img').src = __CH(p.char)';
+    UI.$('#pass-img').src = __CH(p.char);
     UI.$('#pass-name').textContent = p.name;
     UI.show('pass');
     UI.renderSide(G);
@@ -1883,7 +1883,7 @@ function finish() {
   rank.forEach(function (p, i) {
     const title = i === 0 ? 'المعلم' : (i === rank.length - 1 ? 'الكوز' : '');
     html += '<div class="rowr' + (i === 0 ? ' first' : '') + '" style="--i:' + i + '"><div class="rk">' + (i + 1) + '</div>' +
-      '<div class="av"><img src="__CH(p.char)"></div>' +
+      '<div class="av"><img src="' + __CH(p.char) + '"></div>' +
       '<div class="nm">' + p.name + (title ? '<div class="ttl">' + title + '</div>' : '') + '</div>' +
       '<div class="money">' + UI.coinSVG(26) + money(wealth(p)) + '</div></div>';
   });
