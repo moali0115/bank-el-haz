@@ -1,5 +1,5 @@
 /* بنك الحظ — خدمة العمل أوفلاين */
-var CACHE = 'bank-el-haz-v1';
+var CACHE = 'bank-el-haz-v2';
 var ASSETS = [
   './', './index.html', './style.css', './game.js', './ui.js',
   './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'
