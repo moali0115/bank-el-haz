@@ -616,6 +616,25 @@ input.nm-in:focus{border-color:var(--gold);background:rgba(4,16,24,.85)}
 .side .pcard .bub:after{content:'';position:absolute;right:-6px;bottom:6px;width:0;height:0;
   border:6px solid transparent;border-left-color:var(--p,#e8bb5c)}
 
+/* ===== hotspot lobby ===== */
+.hs-wrap { position: relative; z-index: 3; display: flex; flex-direction: column; gap: 18px; align-items: center; justify-content: center; height: 100%; padding: 40px; box-sizing: border-box; }
+.hs-panel[hidden], .hs-row[hidden] { display: none !important; }
+.hs-title { font-family: Baloo, sans-serif; font-size: 46px; color: #ffd257; }
+.hs-sub { font-size: 20px; color: #cfe3f2; text-align: center; max-width: 760px; }
+.hs-name { display: flex; gap: 10px; align-items: center; font-size: 20px; color: #cfe3f2; }
+.hs-name input { font-family: inherit; font-size: 20px; padding: 8px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.25); background: rgba(0,0,0,.25); color: #fff; text-align: right; width: 220px; }
+.hs-row { display: flex; gap: 14px; }
+.hs-panel { background: rgba(0,0,0,.28); border: 1px solid rgba(255,210,87,.35); border-radius: 16px; padding: 16px 22px; min-width: 520px; display: flex; flex-direction: column; gap: 10px; }
+.hs-line { font-size: 20px; color: #eaf4fb; }
+.hs-line b { color: #ffd257; }
+.hs-players { display: flex; flex-direction: column; gap: 6px; }
+.hs-p { display: flex; gap: 10px; font-size: 19px; color: #eaf4fb; }
+.hs-p span { color: #7fd0a0; }
+.hs-rooms { display: flex; flex-direction: column; gap: 8px; }
+.hs-room { display: flex; justify-content: space-between; gap: 14px; font-family: inherit; font-size: 20px; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.06); color: #fff; cursor: pointer; }
+.hs-room span { color: #9fc3d8; font-size: 16px; }
+.hs-note { font-size: 16px; color: #ffb4a2; }
+
 </style>
 </head>
 <body>
@@ -645,7 +664,7 @@ input.nm-in:focus{border-color:var(--gold);background:rgba(4,16,24,.85)}
         <button class="btn primary" data-mode="cpu">العب ضد الكمبيوتر</button>
         <button class="btn green" data-mode="hot">العب مع صحابك</button>
         <button class="btn blue" data-soon="1">العب أونلاين</button>
-        <button class="btn blue" data-soon="1">العب هوت سبوت</button>
+        <button class="btn blue" id="btn-hotspot">العب هوت سبوت</button>
         <button class="btn" data-rules="1">شرح اللعبة</button>
       </div>
       <div class="snd">
@@ -653,6 +672,35 @@ input.nm-in:focus{border-color:var(--gold);background:rgba(4,16,24,.85)}
         <button class="btn small" id="btn-sfx">المؤثرات: شغالة</button>
       </div>
       <div class="ver">نسخة المعاينة</div>
+    </div>
+  </section>
+
+  <!-- ===== hotspot ===== -->
+  <section id="hotspot" class="screen">
+    <div class="stagebg"></div>
+    <div class="wrap hs-wrap">
+      <div class="hs-title">اللعب على الهوت سبوت</div>
+      <div class="hs-sub">موبايل واحد يفتح غرفة، والباقي يلاقوها في الليستة ويضغطوا عليها. من غير كود ولا QR.</div>
+      <div class="hs-name">
+        <span>اسمك</span>
+        <input id="hs-name" maxlength="12" placeholder="اكتب اسمك">
+      </div>
+      <div class="hs-row" id="hs-start">
+        <button class="btn primary" id="hs-host">اعمل غرفة</button>
+        <button class="btn green" id="hs-find">دوّر على غرف</button>
+      </div>
+      <div class="hs-panel" id="hs-hostpanel" hidden>
+        <div class="hs-line">الغرفة: <b id="hs-room">—</b></div>
+        <div class="hs-line">عنوان المستضيف: <b id="hs-addr">—</b></div>
+        <div class="hs-players" id="hs-players"></div>
+        <button class="btn green" id="hs-go" disabled>ابدأ اللعب</button>
+      </div>
+      <div class="hs-panel" id="hs-findpanel" hidden>
+        <div class="hs-line" id="hs-status">بندور…</div>
+        <div class="hs-rooms" id="hs-rooms"></div>
+      </div>
+      <div class="hs-note" id="hs-note" hidden>الغرف بتظهر جوه تطبيق الأندرويد بس. من المتصفح تقدر تجرب الشاشة بس.</div>
+      <button class="btn" id="hs-back">رجوع</button>
     </div>
   </section>
 
@@ -2370,6 +2418,420 @@ function showTileInfo(i) {
 }
 
 window.addEventListener('DOMContentLoaded', boot);
+/* ===== بنك الحظ — اللعب على الهوت سبوت (المستضيف هو المرجع) ===== */
+'use strict';
+
+const NET = {
+  mode: null,        // 'host' | 'client'
+  room: '',
+  ip: '',
+  port: 8765,
+  myIdx: 0,
+  names: [],
+  started: false,
+  peers: 0,
+  test: false,       // بنشتغل في المتصفح من غير بلجن (اختبار بس)
+  lastSent: '',
+  pendingAsk: null,
+  myName: 'لاعب',
+  ch: null
+};
+
+function netPlugin() {
+  const C = window.Capacitor;
+  return (C && C.Plugins && C.Plugins.Hotspot) || null;
+}
+
+function netInApp() { return !!netPlugin(); }
+
+/* ---------- نقل الرسايل ---------- */
+
+function netWireListeners() {
+  const p = netPlugin();
+  if (p) {
+    p.addListener('message', function (ev) { netOnMessage(String((ev && ev.data) || '')); });
+    p.addListener('peers', function (ev) {
+      NET.peers = Number((ev && ev.count) || 0);
+      netRenderLobby();
+    });
+    return;
+  }
+  // متصفح: قناة محلية للاختبار بس
+  if (window.BroadcastChannel) {
+    NET.test = true;
+    NET.ch = new BroadcastChannel('bank-el-haz-net');
+    NET.ch.onmessage = function (ev) {
+      const m = ev.data || {};
+      if (NET.mode === 'host' && m.to === 'host') netOnMessage(String(m.data || ''));
+      if (NET.mode === 'client' && m.to === 'all') netOnMessage(String(m.data || ''));
+    };
+  }
+}
+
+function netSendRaw(text) {
+  const p = netPlugin();
+  if (p) { p.send({ data: text }); return; }
+  if (NET.ch) NET.ch.postMessage({ to: NET.mode === 'host' ? 'all' : 'host', data: text });
+}
+
+function netBroadcast(obj) {
+  if (NET.mode !== 'host') return;
+  netSendRaw(JSON.stringify(obj));
+}
+
+function netToHost(obj) {
+  if (NET.mode !== 'client') return;
+  netSendRaw(JSON.stringify(obj));
+}
+
+/* ---------- استقبال وتوجيه ---------- */
+
+function netOnMessage(text) {
+  let m = null;
+  try { m = JSON.parse(text); } catch (e) { return; }
+  if (!m || !m.t) return;
+
+  if (NET.mode === 'host') {
+    if (m.t === 'hello') {
+      NET.names.push(String(m.name || 'لاعب').slice(0, 12));
+      netRenderLobby();
+      netBroadcast({ t: 'lobby', names: NET.names });
+      return;
+    }
+    if (m.t === 'act') { netHostAct(m); return; }
+    if (m.t === 'chat') { netHostChat(m); return; }
+    return;
+  }
+
+  // عميل
+  if (m.t === 'lobby') {
+    NET.names = m.names || [];
+    netRenderLobby();
+    return;
+  }
+  if (m.t === 'start') {
+    netClientStart(m.g, m.myIdx);
+    return;
+  }
+  if (m.t === 'state') {
+    netClientState(m.g);
+    return;
+  }
+  if (m.t === 'ask') {
+    if (m.i !== NET.myIdx) return;
+    netClientAsk(m);
+    return;
+  }
+  if (m.t === 'end') {
+    UI.toast('المستضيف قفل الغرفة');
+    return;
+  }
+}
+
+/* ---------- المستضيف ---------- */
+
+async function netHost() {
+  NET.myName = (UI.$('#hs-name') && UI.$('#hs-name').value.trim()) || 'لاعب';
+  NET.room = 'غرفة ' + NET.myName;
+  NET.names = [NET.myName];
+  NET.mode = 'host';
+  NET.started = false;
+  netWireListeners();
+  const p = netPlugin();
+  if (p) {
+    try {
+      const r = await p.startServer({ port: 8765 });
+      NET.ip = r.ip || '';
+      NET.port = Number(r.port || 8765);
+      await p.advertise({ room: NET.room, port: NET.port, players: NET.names.length });
+    } catch (e) {
+      UI.toast('مش عارف أفتح غرفة على الجهاز ده');
+      NET.mode = null;
+      return;
+    }
+  } else {
+    NET.ip = 'اختبار المتصفح';
+  }
+  UI.$('#hs-start').hidden = true;
+  UI.$('#hs-hostpanel').hidden = false;
+  UI.$('#hs-findpanel').hidden = true;
+  netRenderLobby();
+}
+
+function netRenderLobby() {
+  const room = UI.$('#hs-room');
+  if (room) room.textContent = NET.room || '—';
+  const addr = UI.$('#hs-addr');
+  if (addr) addr.textContent = NET.ip ? (NET.ip + ':' + NET.port) : '—';
+  const box = UI.$('#hs-players');
+  if (box) {
+    box.innerHTML = NET.names.map(function (n, i) {
+      return '<div class="hs-p"><span>' + (i + 1) + '</span>' + escHTML(n) + '</div>';
+    }).join('');
+  }
+  const go = UI.$('#hs-go');
+  if (go) go.disabled = NET.names.length < 2;
+}
+
+function netHostAct(m) {
+  const i = Number(m.i);
+  if (i !== G.turn) { netBroadcast({ t: 'deny', i: i }); return; }
+  if (m.a === 'roll') {
+    if (G.phase === 'roll' && !G.busy) doRoll();
+    return;
+  }
+  if (m.a === 'ask') {
+    const p = NET.pendingAsk;
+    NET.pendingAsk = null;
+    if (!p) return;
+    if (m.v) p.yes(); else p.no();
+    return;
+  }
+}
+
+function netHostChat(m) {
+  const i = Number(m.i);
+  const text = String(m.text || '').slice(0, 120);
+  if (!text) return;
+  chatPush(i, text);
+}
+
+function netHostStart() {
+  if (NET.mode !== 'host' || NET.names.length < 2) return;
+  // نبني اللعبة من أسماء الغرفة
+  SETUP.mode = 'hot';
+  SETUP.nHum = NET.names.length;
+  SETUP.names = NET.names.slice();
+  SETUP.picks = [];
+  const chars = CHARACTERS.slice(0, NET.names.length);
+  const colors = CAR_COLORS;
+  for (let i = 0; i < NET.names.length; i++) {
+    SETUP.picks.push({ char: chars[i].id, charName: chars[i].name, color: colors[i % colors.length] });
+  }
+  NET.started = true;
+  startGame();
+  const snap = netSnapshot();
+  for (let i = 0; i < NET.names.length; i++) {
+    netBroadcast({ t: 'start', g: snap, myIdx: i });
+  }
+  netBroadcast({ t: 'lobby', names: NET.names });
+  UI.toast('الغرفة بدأت — ' + NET.names.length + ' لاعبين');
+}
+
+function netSnapshot() {
+  return JSON.parse(JSON.stringify({
+    board: G.board, players: G.players, turn: G.turn, phase: G.phase, busy: G.busy,
+    lastDie: G.lastDie, log: G.log, chat: G.chat || [], bubbles: G.bubbles || {},
+    clubMembers: G.clubMembers, busNext: G.busNext, over: G.over,
+    deckCh: G.deckCh, deckTr: G.deckTr
+  }));
+}
+
+function netMaybeSync() {
+  if (NET.mode !== 'host' || !NET.started) return;
+  const s = JSON.stringify(netSnapshot());
+  if (s === NET.lastSent) return;
+  NET.lastSent = s;
+  netBroadcast({ t: 'state', g: JSON.parse(s) });
+}
+
+/* ---------- العميل ---------- */
+
+async function netFind() {
+  UI.$('#hs-start').hidden = true;
+  UI.$('#hs-findpanel').hidden = false;
+  UI.$('#hs-hostpanel').hidden = true;
+  UI.$('#hs-status').textContent = 'بندور على غرف على الشبكة…';
+  UI.$('#hs-rooms').innerHTML = '';
+  const p = netPlugin();
+  if (!p && !NET.ch) netWireListeners();
+  let rooms = [];
+  if (p) {
+    try {
+      const r = await p.discover({ ms: 4000 });
+      rooms = (r && r.rooms) || [];
+    } catch (e) {
+      UI.$('#hs-status').textContent = 'مش عارف أدور على الشبكة';
+      return;
+    }
+  } else if (NET.ch) {
+    NET.test = true;
+    rooms = [{ name: 'غرفة اختبار (نفس المتصفح)', ip: 'local', port: 0, players: 0 }];
+  }
+  if (!rooms.length) {
+    UI.$('#hs-status').textContent = 'مفيش غرف ظاهرة. اتأكد إن المستضيف فاتح غرفة والموبايلين على نفس الشبكة.';
+    return;
+  }
+  UI.$('#hs-status').textContent = 'لاقينا ' + rooms.length + ' غرفة — دوس على اللي عايزها';
+  UI.$('#hs-rooms').innerHTML = rooms.map(function (r, i) {
+    return '<button class="hs-room" data-room="' + i + '"><b>' + escHTML(r.name) + '</b><span>' +
+      (r.players ? r.players + ' لاعبين' : '') + '</span></button>';
+  }).join('');
+  UI.$$('[data-room]').forEach(function (b) {
+    b.onclick = function () { netJoin(rooms[+b.dataset.room]); };
+  });
+}
+
+async function netJoin(room) {
+  NET.myName = (UI.$('#hs-name') && UI.$('#hs-name').value.trim()) || 'لاعب';
+  NET.mode = 'client';
+  netWireListeners();
+  const p = netPlugin();
+  UI.$('#hs-status').textContent = 'بنتصل بـ ' + room.name + '…';
+  if (p) {
+    try {
+      await p.connect({ ip: room.ip, port: room.port });
+    } catch (e) {
+      UI.$('#hs-status').textContent = 'الاتصال فشل — جرّب تاني';
+      NET.mode = null;
+      return;
+    }
+  }
+  netToHost({ t: 'hello', name: NET.myName });
+  UI.$('#hs-rooms').innerHTML = '';
+  UI.$('#hs-status').textContent = 'وصلنا لـ ' + room.name + ' — مستني المستضيف يبدأ';
+}
+
+function netClientStart(g, myIdx) {
+  NET.myIdx = Number(myIdx) || 0;
+  NET.started = true;
+  netClientState(g, true);
+  UI.show('game');
+  UI.toast('بدأت اللعبة — انت ' + (NET.names[NET.myIdx] || ('لاعب ' + (NET.myIdx + 1))));
+}
+
+function netClientState(g, force) {
+  if (!g) return;
+  const rebuild = force || !G.board || !G.board.length || G.board.length !== g.board.length;
+  Object.keys(g).forEach(function (k) { G[k] = g[k]; });
+  if (rebuild) {
+    UI.buildBoard(G.board);
+    UI.restBoardDie(G.lastDie || 1);
+    UI.show('game');
+  }
+  UI.updateBoard(G);
+  UI.renderSide(G);
+}
+
+function netClientAsk(m) {
+  UI.modal(
+    '<h2>' + m.name + '</h2>' +
+    '<p>' + m.desc + '</p>' +
+    '<p style="font-size:30px;color:#ff5a45;font-family:Baloo">السعر: ' + m.price + ' جنيه</p>' +
+    '<div class="acts">' +
+    '<button class="btn primary" id="m-yes">اشتري</button>' +
+    '<button class="btn" id="m-no">مزاد</button></div>'
+  );
+  UI.$('#m-yes').onclick = function () { UI.closeModal(); netToHost({ t: 'act', i: NET.myIdx, a: 'ask', v: 1 }); };
+  UI.$('#m-no').onclick = function () { UI.closeModal(); netToHost({ t: 'act', i: NET.myIdx, a: 'ask', v: 0 }); };
+}
+
+/* ---------- ربط مع اللعبة ---------- */
+
+const _netHumanRoll = humanRoll;
+humanRoll = function () {
+  if (NET.mode === 'client') {
+    if (G.turn !== NET.myIdx) { UI.toast('مش دورك'); return; }
+    if (G.phase !== 'roll' || G.busy) return;
+    netToHost({ t: 'act', i: NET.myIdx, a: 'roll' });
+    return;
+  }
+  if (NET.mode === 'host' && G.turn !== 0) { UI.toast('دور ' + (G.players[G.turn] ? G.players[G.turn].name : 'لاعب تاني')); return; }
+  _netHumanRoll();
+};
+
+const _netAdvance = advance;
+advance = function () {
+  if (NET.mode) {          // كل لاعب على موبايله: مفيش شاشة تسليم
+    if (G.over) return;
+    const alive = alivePlayers();
+    if (alive.length <= 1) { finish(); return; }
+    let n = G.turn;
+    for (let k = 0; k < G.players.length; k++) {
+      n = (n + 1) % G.players.length;
+      if (!G.players[n].out) break;
+    }
+    G.turn = n;
+    G.phase = 'roll';
+    beginTurn();
+    netMaybeSync();
+    return;
+  }
+  _netAdvance();
+};
+
+const _netAskBuy = askBuy;
+askBuy = function (name, desc, price, yes, no) {
+  if (NET.mode === 'host' && G.turn !== 0) {
+    NET.pendingAsk = { yes: yes, no: no };
+    netBroadcast({ t: 'ask', i: G.turn, name: name, desc: desc, price: price });
+    return;
+  }
+  _netAskBuy(name, desc, price, yes, no);
+};
+
+const _netChatPush = chatPush;
+chatPush = function (pIdx, text) {
+  if (NET.mode === 'client') {
+    netToHost({ t: 'chat', i: NET.myIdx, text: String(text).slice(0, 120) });
+    return;
+  }
+  _netChatPush(pIdx, text);
+  if (NET.mode === 'host') netMaybeSync();
+};
+
+const _netStartGame = startGame;
+startGame = function () {
+  _netStartGame();
+  if (NET.mode === 'host') { NET.started = true; netMaybeSync(); }
+};
+
+/* ---------- شاشة الهوت سبوت ---------- */
+
+function netOpenHotspot() {
+  UI.show('hotspot');
+  UI.$('#hs-start').hidden = false;
+  UI.$('#hs-hostpanel').hidden = true;
+  UI.$('#hs-findpanel').hidden = true;
+  const nm = UI.$('#hs-name');
+  if (nm && !nm.value) nm.value = 'لاعب';
+  if (!netInApp()) {
+    const note = UI.$('#hs-note');
+    if (note) note.hidden = false;
+  }
+}
+
+function netLeave() {
+  const p = netPlugin();
+  if (p) { try { p.stop(); } catch (e) { /* ignore */ } }
+  if (NET.ch) { try { NET.ch.close(); } catch (e) { /* ignore */ } NET.ch = null; }
+  NET.mode = null;
+  NET.started = false;
+  NET.names = [];
+  NET.peers = 0;
+  NET.lastSent = '';
+  UI.show('menu');
+}
+
+function netWireUi() {
+  const menuBtn = UI.$('#btn-hotspot');
+  if (menuBtn) menuBtn.onclick = function () { Sound.play('click'); netOpenHotspot(); };
+  const host = UI.$('#hs-host');
+  if (host) host.onclick = function () { Sound.play('click'); netHost(); };
+  const find = UI.$('#hs-find');
+  if (find) find.onclick = function () { Sound.play('click'); netFind(); };
+  const go = UI.$('#hs-go');
+  if (go) go.onclick = function () { Sound.play('click'); netHostStart(); };
+  const back = UI.$('#hs-back');
+  if (back) back.onclick = function () { Sound.play('click'); netLeave(); };
+  setInterval(netMaybeSync, 400);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', netWireUi);
+} else {
+  netWireUi();
+}
 
 </script>
 </body>

@@ -2644,6 +2644,7 @@ async function netFind() {
   UI.$('#hs-status').textContent = 'بندور على غرف على الشبكة…';
   UI.$('#hs-rooms').innerHTML = '';
   const p = netPlugin();
+  if (!p && !NET.ch) netWireListeners();
   let rooms = [];
   if (p) {
     try {
