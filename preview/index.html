@@ -1460,11 +1460,11 @@ function wealth(p) {
 }
 
 /* ---------- setup flow ---------- */
-const SETUP = { mode: 'cpu', nCpu: 1, diff: 1, names: [], picks: [], turn: 0 };
+const SETUP = { mode: 'cpu', nCpu: 1, nHum: 2, diff: 1, names: [], picks: [], turn: 0 };
 
 function openSetup(mode) {
   SETUP.mode = mode;
-  SETUP.nCpu = 1; SETUP.diff = 1; SETUP.names = []; SETUP.picks = [];
+  SETUP.nCpu = 1; SETUP.nHum = 2; SETUP.diff = 1; SETUP.names = []; SETUP.picks = [];
   UI.show('setup');
   renderSetup();
 }
