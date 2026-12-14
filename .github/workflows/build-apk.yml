@@ -99,6 +99,6 @@ jobs:
         with:
           tag_name: v1.2.0
           name: Bank El Haz v1.2.0 (hotspot multiplayer)
-          body: Bank El Haz with the hotspot lobby: rooms show up on the other phones, join by tap, shared board and chat.
+          body: "Bank El Haz with the hotspot lobby. Rooms show up on the other phones, join by tap, shared board and chat."
           files: bank-el-haz-1.2.0.apk
           draft: false
