@@ -47,6 +47,13 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
+      - name: Pin stable SDK levels
+        run: |
+          V=android/variables.gradle
+          echo "--- variables.gradle before ---"; cat $V
+          sed -i -E 's/minSdkVersion = [0-9]+/minSdkVersion = 24/; s/compileSdkVersion = [0-9]+/compileSdkVersion = 36/; s/targetSdkVersion = [0-9]+/targetSdkVersion = 36/' $V
+          echo "--- variables.gradle after ---"; cat $V
+
       - name: Sync web assets into the Android project
         run: npx cap sync android
 
@@ -69,7 +76,7 @@ jobs:
           AS="$ANDROID_HOME/build-tools/$BT/apksigner"
           echo "build-tools $BT"
           echo "== badging before =="
-          "$ANDROID_HOME/build-tools/$BT/aapt2" dump badging "$APK" | head -5 || true
+          "$ANDROID_HOME/build-tools/$BT/aapt2" dump badging "$APK" | head -40 || true
           if [ -z "$KS_B64" ]; then
             echo "No keystore secret: keeping the Gradle debug signature."
             cp "$APK" bank-el-haz-1.2.0.apk
